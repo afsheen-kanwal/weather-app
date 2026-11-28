@@ -4,12 +4,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>new website</title>
+    <title>SkyNow | Weather of Any City in the World</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body data-theme="clear-day">
 
-<script src="app.js"></script>
+    <!-- Animated background -->
+    <div class="scene" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div id="particles"></div>
+    </div>
+
+    <main class="app">
+
+        <header class="topbar">
+            <h1 class="logo">🌤️ Sky<span>Now</span></h1>
+            <div class="unit-toggle" role="group" aria-label="Temperature unit">
+                <button type="button" class="unit-btn" data-unit="C">°C</button>
+                <button type="button" class="unit-btn" data-unit="F">°F</button>
+            </div>
+        </header>
+
+        <!-- Search -->
+        <form id="searchForm" class="search" autocomplete="off">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input id="cityInput" type="text" placeholder="Search any city..." aria-label="City name">
+                <button type="button" id="locateBtn" class="icon-btn" title="Use my location">📍</button>
+                <button type="submit" class="search-btn">Search</button>
+            </div>
+            <ul id="suggestions" class="suggestions" hidden></ul>
+        </form>
+
+        <!-- Status (loading / error) -->
+        <p id="status" class="status" hidden></p>
+
+        <!-- Weather result -->
+        <section id="weather" class="weather" hidden>
+
+            <div class="card current">
+                <div>
+                    <h2 id="cityName">--</h2>
+                    <p id="localTime" class="muted">--</p>
+                    <p id="condition" class="condition">--</p>
+                </div>
+                <div class="temp-wrap">
+                    <span id="icon" class="big-icon">☀️</span>
+                    <span id="temp" class="temp">--</span>
+                </div>
+            </div>
+
+            <div class="details">
+                <div class="card detail"><span>🌡️ Feels like</span><strong id="feels">--</strong></div>
+                <div class="card detail"><span>💧 Humidity</span><strong id="humidity">--</strong></div>
+                <div class="card detail"><span>💨 Wind</span><strong id="wind">--</strong></div>
+                <div class="card detail"><span>🧭 Pressure</span><strong id="pressure">--</strong></div>
+                <div class="card detail"><span>🌅 Sunrise</span><strong id="sunrise">--</strong></div>
+                <div class="card detail"><span>🌇 Sunset</span><strong id="sunset">--</strong></div>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">7-Day Forecast</h3>
+                <div id="forecast" class="forecast"></div>
+            </div>
+        </section>
+
+        <footer class="footer">Data by Open-Meteo · Works for every city worldwide 🌍</footer>
+    </main>
+
+    <script src="app.js"></script>
 </body>
+
 </html>

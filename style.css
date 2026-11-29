@@ -38,7 +38,6 @@ body {
     min-height: 100vh;
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
     color: var(--text);
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.15);
     background: linear-gradient(160deg, var(--bg1), var(--bg2), var(--bg3));
     background-size: 200% 200%;
     background-attachment: fixed;
@@ -413,6 +412,12 @@ body {
 
 .current h2 {
     font-size: 2.1rem;
+}
+
+.current h2,
+.temp,
+.condition {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
 }
 
 .muted {
